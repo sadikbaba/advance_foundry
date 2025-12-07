@@ -3,7 +3,14 @@ pragma solidity ^0.8.26;
 
 contract manualErc20 {
     string name;
-    uint256 private decimal;
+    uint256 private decimal = 18;
+    uint256 private totalsupply;
+    
+
+    constructor(uint initsupply) {
+        totalsupply = initsupply;
+    }
+
     mapping(address => uint256) private _sbalances;
 
     function _name() public view returns (string memory) {
@@ -25,5 +32,10 @@ contract manualErc20 {
         _sbalances[_to] += _amount;
 
         return true;
+    }
+
+    function mint(uint amount) public {
+        _sbalances[msg.sender] += amount;
+        totalsupply += amount;
     }
 }
